@@ -1,13 +1,12 @@
 class Solution {
     public int singleNonDuplicate(int[] nums) {
-        int a = nums.length;
         int low = 0;
-        int high = a - 1;
+        int high = nums.length - 1;
 
         while(low < high){
-            int mid = low + (high-low)/2;
+            int mid = low + (high - low)/2;
 
-            if(mid%2 == 1){
+            if(mid%2==1){
                 mid--;
             }
             if(nums[mid]==nums[mid+1]){
