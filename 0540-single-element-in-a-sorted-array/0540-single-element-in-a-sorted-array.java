@@ -1,15 +1,22 @@
 class Solution {
     public int singleNonDuplicate(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
-        for(int num : nums){
-            map.put(num,map.getOrDefault(num,0)+1);
-        }
-        int ans = 0;
-        for(int key : map.keySet()){
-            if(map.get(key)==1){
-                ans = key;
+        int a = nums.length;
+        int low = 0;
+        int high = a - 1;
+
+        while(low < high){
+            int mid = low + (high-low)/2;
+
+            if(mid%2 == 1){
+                mid--;
+            }
+            if(nums[mid]==nums[mid+1]){
+                low = mid + 2;
+            }
+            else{
+                high = mid;
             }
         }
-        return ans;
+        return nums[low];
     }
 }
